@@ -56,9 +56,29 @@ test('returns no relevant knowledge for an unmatched action', () => {
   assert.match(renderSelection(selection), /Geen overeenkomst gevonden/);
 });
 
-test('requires every meaningful query term and does not use partial matches', () => {
-  assert.deepEqual(connectKnowledge(dataset, 'watervoorziening sanitair').objects, []);
+test('matches any exact meaningful query term without partial matches', () => {
+  assert.deepEqual(connectKnowledge(dataset, 'watervoorziening sanitair').objects.map(object => object.id), ['TEST-OBJECT-WATER', 'TEST-OBJECT-SANITARY']);
   assert.deepEqual(connectKnowledge(dataset, 'voorziening').objects, []);
+});
+
+test('recognizes strength training exactly, case-insensitively and in a longer question', () => {
+  for (const query of ['KRACHTTRAINING', 'krachttraining', 'Wat kan krachttraining betekenen?']) {
+    assert.deepEqual(connectKnowledge(dataset, query).objects.map(object => object.id), ['STRENGTH-TRAINING']);
+  }
+});
+
+test('matches multiple relevant topics and returns only existing connected records', () => {
+  const selection = connectKnowledge(dataset, 'krachttraining en flexibiliteit');
+  assert.deepEqual(selection.objects.map(object => object.id), ['STRENGTH-TRAINING', 'FLEXIBILITY']);
+  assert.deepEqual(selection.relations.map(relation => relation.id), ['REL-STRENGTH-FUNCTION', 'REL-STRENGTH-FLEXIBILITY']);
+  assert.ok(selection.claims.some(claim => claim.id === 'CLAIM-FLEXIBILITY'));
+  assert.ok(selection.sources.some(source => source.id === 'BAKER-PUBLICATION'));
+});
+
+test('does not mutate the dataset when searching the new knowledge collection', () => {
+  const original = clone(dataset);
+  connectKnowledge(dataset, 'Wat kan krachttraining betekenen?');
+  assert.deepEqual(dataset, original);
 });
 
 test('empty and non-text input returns no matches', () => {

@@ -12,15 +12,15 @@ const idsIn = (list, ids) => list.filter(record => ids.has(record.id));
 
 /**
  * Process a temporary user action against a v1.0 dataset.
- * Matching is intentionally literal: every meaningful query term must occur
- * in the object's label. No data or relationships are generated or modified.
+ * Matching is intentionally literal: an object is selected when any meaningful
+ * query term occurs in its label. No data or relationships are generated or modified.
  */
 export function connectKnowledge(dataset, externalRepresentation) {
   const queryTerms = terms(externalRepresentation);
   const objects = queryTerms.length
     ? (dataset.knowledge_objects ?? []).filter(object => {
       const labelTerms = new Set(terms(object.label));
-      return queryTerms.every(term => labelTerms.has(term));
+      return queryTerms.some(term => labelTerms.has(term));
     })
     : [];
   const selectedIds = new Set(objects.map(object => object.id));
