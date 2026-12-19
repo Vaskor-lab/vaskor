@@ -1,69 +1,44 @@
-# VASKOR
+# VASKOR technische proef
 
-Technical development environment for VASKOR knowledge infrastructure.
+Kaartloze technische proef voor de gescheiden kennislaag, verbindingslaag en presentatielaag. De proef gebruikt uitsluitend synthetische data uit `examples/synthetic-v1.0.json`; er is geen echte kennisinhoud toegevoegd.
 
-## Purpose
+## Uitgangspunt
 
-This repository contains the technical implementation and test environment of VASKOR. It does not replace the VASKOR source documents. The VASKOR documentary foundation remains the authoritative source for architecture, principles and governance.
+`knowledge/model-v1.0.md` en `knowledge/validator.mjs` blijven de bestaande modelbasis. De validatie-eenheid is de v1.0-dataset met typebeschrijvingen, kennisobjecten, bronrepresentaties, beweringen en relaties. De validator controleert structuur en verwijzingen, niet de waarheid of actualiteit van beweringen. De legacy objectbestanden en relations JSON blijven als historische referentie aanwezig en worden niet door de demo geladen.
 
-## Current development focus
+De lagen hebben in deze proef een minimaal contract:
 
-The current model test uses real-world drinking-water and sanitary facilities as examples. It tests whether one general knowledge structure can distinguish source records, observed objects, claims and supported relations across categories.
+- **Kennislaag:** levert een v1.0-dataset; validatie gebeurt met de bestaande validator.
+- **Verbindingslaag:** ontvangt een tijdelijke tekstinvoer en dataset. De technische proef zoekt alleen op exacte tokens in objectlabels en geeft bestaande directe relaties met hun ondersteuning terug. Er wordt geen kennis of relatie afgeleid.
+- **Presentatielaag:** toont geselecteerde objecten, beweringen, bronverwijzingen en bestaande relaties; zij wijzigt de dataset niet.
 
-The goal is not to create a large dataset. The goal is to test whether VASKOR can support a disciplined workflow in which human knowledge is turned into reusable knowledge objects and explicit relationships, then exposed through a minimal technical implementation.
+Tekstinvoer is hier een tijdelijke externe representatie, geen opgeslagen intentieobject. Dit is een beperkte technische proef, geen semantische zoekfunctie of definitieve contractversie.
 
-## Development principles
+## Lokaal draaien
 
-- Quality over quantity.
-- Knowledge is separate from presentation and application code.
-- Knowledge objects are explicit, atomic and reusable.
-- Relationships are explicit and meaningful.
-- Sources and provenance matter.
-- Experiments remain traceable.
-- Technology serves VASKOR; technology does not redefine VASKOR.
-- Keep it small until evidence requires expansion.
+Vereist Node.js met ingebouwde modules; er zijn geen pakketafhankelijkheden.
 
-## Map start screen
-
-The map is a static page in `index.html`; it adds no framework or build step. MapLibre GL JS is loaded from the UNPKG CDN (version 6.16.0). The map style and vector tiles are served by the public OpenFreeMap service, using its Positron style. Location tracking starts only when the visitor turns on **Locatie**. **Zoek voorzieningen** requests a fresh GPS fix only after the visitor chooses to search.
-
-These external services are required for the map. The public OpenFreeMap service is provided without an uptime guarantee, so the map may be unavailable or change; the page displays a small status message if the map cannot load. Browser location also depends on permission, device settings, and a secure origin (HTTPS, or localhost).
-
-### Preview
-
-From the repository root, run:
-
-```sh
-python3 -m http.server 8000
+```powershell
+node scripts/serve.mjs
 ```
 
-Open [http://localhost:8000](http://localhost:8000). Stop the local server with Ctrl+C.
+Open vervolgens `http://127.0.0.1:8000`. Zoek bijvoorbeeld op `watervoorziening` of `klimlocatie`.
 
-### Publishing
+## Validatie en tests
 
-The public repository is `Vaskor-lab/vaskor`; its default branch is `main`, GitHub Pages is enabled, and the repository's Pages build-and-deployment workflow has completed successfully for recent `main` commits. The root `CNAME` names `vaskor.org`. DNS remains managed separately at TransIP and is not changed as part of repository publishing.
-
-## Repository status
-
-Initial development environment established September 2026.
-
-## Kennismodel v1.0
-
-The v1.0 implementation specification is in `knowledge/model-v1.0.md`. Validate its standalone JSON datasets with the dependency-free Node.js validator:
-
-```sh
-node knowledge/validator.mjs tests/fixtures/representative-v1.0.json
-node --test tests/validator.test.mjs
+```powershell
+node knowledge/validator.mjs examples/synthetic-v1.0.json
+node --test
 ```
 
-The fixture contains synthetic test data only. The existing `knowledge/objects`, `knowledge/types`, and `knowledge/relations` files are retained as the legacy knowledge layer and have not been silently migrated.
+De validator geeft bij de synthetische fixture verwachte kwaliteitswaarschuwingen over tegenstrijdige testclaims en een claim zonder bron.
 
-### Manual map regression checks
+## Traceability en publicatie
 
-- Open the page without granting location access. Confirm no location prompt or search occurs on load.
-- Confirm **Locatie** stays off until tapped, then starts tracking and switches off again when tapped a second time.
-- Drag the map with one finger and pinch with two; check that controls remain tappable and the location marker stays at its measured position while the map moves.
-- Tap **Zoek voorzieningen** and confirm the browser asks for a fresh location only then; the search recenters on that fix.
-- Confirm the displayed circle is 20 km by default; choose 50 km and verify the boundary and subsequent results use the expanded radius. Deny location or disable GPS and confirm no search runs.
-- Confirm fixed facility markers appear only after the explicit search. The only map-source notice is the small required attribution at the bottom right.
-- Confirm the heading wedge appears only when the device provides compass or GPS heading data; otherwise the marker remains a blue dot.
+Zie [`docs/traceability.md`](docs/traceability.md) voor de relatie met bestaande VASKOR-documenten en de voorlopige keuzes in deze proef. `CNAME` is behouden. Domeinpublicatie, privacy en toegangsbeveiliging zijn niet aangepast en moeten worden bepaald voordat publicatie wordt ingericht.
+
+## Statische productieomgeving
+
+De presentatie gebruikt alleen lokale ES-modules en JSON, zonder buildstap, framework of externe runtimebibliotheek. Op GitHub Pages worden de bestaande bestanden via de host geleverd; de app heeft geen lokale ontwikkelserver nodig zodra hij gepubliceerd is. `file://` openen is niet ondersteund, omdat de browser modules en de dataset via HTTP(S) laadt. Paden zijn relatief aan de module zodat ze ook onder een repository-subpad werken. `CNAME` blijft `vaskor.org`.
+
+De huidige inhoud is nadrukkelijk alleen synthetische demonstratiedata. Dit is dus een statisch publiceerbare demonstratie, nog geen inhoudelijk gevulde VASKOR-kennisdienst. Controleer vóór livegang in GitHub of Pages uit de bedoelde branch en map publiceert en of domein, HTTPS, toegang en privacy-instellingen kloppen; die repository-instellingen zijn hier niet gewijzigd of geverifieerd.

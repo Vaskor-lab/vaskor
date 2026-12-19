@@ -1,22 +1,7 @@
-# VASKOR Knowledge Layer
+# Kennislaag
 
-This directory contains the machine-readable knowledge layer used by VASKOR experiments and applications.
+De onafhankelijke kennislaag gebruikt de datasetspecificatie in [`model-v1.0.md`](model-v1.0.md) en de structurele validator in [`validator.mjs`](validator.mjs). Een dataset bevat typebeschrijvingen, kennisobjecten, bronrepresentaties, beweringen en relaties. Validatie bewijst geen inhoudelijke waarheid.
 
-The knowledge layer is deliberately separated from interface and application code.
+`../examples/synthetic-v1.0.json` is uitsluitend synthetische technische testdata. De oudere bestanden onder `objects/` en `relations/` zijn historische voorbeelden, geen invoer voor de nieuwe demo en niet automatisch compatibel met model v1.0.
 
-## First production test: Toprope
-
-The first network will be built around Toprope. Knowledge is entered and reviewed by a human, represented as explicit knowledge objects and connected through explicit relationships.
-
-No knowledge should be invented merely to make the network appear complete. Where knowledge or a relationship is not established, the absence should remain visible.
-
-## Authoring workflow
-
-1. Human supplies or reviews knowledge.
-2. A knowledge object is drafted according to the current VASKOR model.
-3. Sources/provenance are recorded where available.
-4. Relationships are added explicitly rather than inferred silently.
-5. Validation is performed before publication/use.
-6. The resulting knowledge is versioned in Git.
-
-The exact schema remains intentionally small and will be derived from the VASKOR source documents and the needs discovered during the Toprope test.
+Kaart-, OSM-, geografische en markerintegraties zijn uit de actieve toepassingscode verwijderd. De kennislaag verwijst niet naar een kaart of specifieke presentatietechniek.

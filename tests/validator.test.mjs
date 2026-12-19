@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 import { validateDataset } from '../knowledge/validator.mjs';
 
-const fixture = JSON.parse(await readFile(new URL('./fixtures/representative-v1.0.json', import.meta.url), 'utf8'));
+const fixture = JSON.parse(await readFile(new URL('../examples/synthetic-v1.0.json', import.meta.url), 'utf8'));
 const clone = value => structuredClone(value);
 
 test('representative fixture preserves unknowns, disagreements, unmatched representation and other domains', () => {
@@ -84,4 +84,3 @@ test('nested null values are a hard error', () => {
   data.claims[0].value.latitude = null;
   assert.ok(validateDataset(data).errors.some(item => item.code === 'value.empty'));
 });
-
