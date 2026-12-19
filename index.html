@@ -3,40 +3,89 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>VASKOR — technische demonstratie</title>
+  <meta name="theme-color" content="#26333a">
+  <title>VASKOR — Ontdek VASKOR</title>
   <style>
-    :root { color-scheme: light; font-family: system-ui, sans-serif; color: #202a35; background: #f4f6f8; }
+    :root {
+      color-scheme: dark;
+      font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+      background: #26333a;
+    }
     * { box-sizing: border-box; }
-    body { max-width: 760px; margin: 0 auto; padding: 2rem 1.25rem; }
-    main { background: white; border-radius: 12px; padding: 1.5rem; box-shadow: 0 2px 12px #17212b14; }
-    form { display: flex; flex-wrap: wrap; align-items: end; gap: .6rem; margin: 1rem 0; }
-    label { flex: 0 0 100%; }
-    input { flex: 1 1 16rem; min-width: 0; padding: .7rem; border: 1px solid #9aa8b5; border-radius: 6px; font: inherit; }
-    button { padding: .7rem 1rem; border: 0; border-radius: 6px; background: #225d72; color: white; font: inherit; cursor: pointer; }
-    button:disabled, input:disabled { cursor: not-allowed; opacity: .65; }
-    .notice, .type, .source { color: #526371; font-size: .92rem; }
-    .result { border-top: 1px solid #dfe5e9; padding: 1rem 0; overflow-wrap: anywhere; }
-    .empty { padding: 1rem; background: #f4f6f8; border-radius: 6px; }
-    @media (max-width: 480px) {
-      body { padding: .75rem; }
-      main { padding: 1rem; }
-      form { align-items: stretch; }
-      button { width: 100%; }
+    html, body { width: 100%; min-height: 100%; margin: 0; }
+    .welcome {
+      min-height: 100vh;
+      min-height: 100svh;
+      padding: clamp(4rem, 11vh, 8rem) clamp(1.5rem, 8vw, 8rem) 3rem;
+      color: #fff;
+      background-color: #26333a;
+      background-image:
+        linear-gradient(90deg, rgb(13 23 30 / 48%) 0%, rgb(13 23 30 / 22%) 48%, rgb(13 23 30 / 4%) 100%),
+        linear-gradient(180deg, rgb(13 23 30 / 18%) 0%, transparent 48%, rgb(13 23 30 / 22%) 100%),
+        url("./assets/images/vaskor-cover.webp");
+      background-size: cover;
+      background-position: center 52%;
+      background-repeat: no-repeat;
+    }
+    .welcome__content { max-width: 42rem; }
+    h1 {
+      margin: 0;
+      font-size: clamp(3.75rem, 9vw, 7.5rem);
+      font-weight: 650;
+      letter-spacing: .035em;
+      line-height: .98;
+      text-shadow: 0 2px 24px rgb(0 0 0 / 18%);
+    }
+    .welcome__intro {
+      margin: 1.25rem 0 1.75rem;
+      font-size: clamp(1.15rem, 2.3vw, 1.55rem);
+      line-height: 1.45;
+      text-shadow: 0 1px 12px rgb(0 0 0 / 35%);
+    }
+    .welcome__button {
+      display: inline-flex;
+      min-height: 3.25rem;
+      align-items: center;
+      justify-content: center;
+      padding: .8rem 1.4rem;
+      border: 1px solid rgb(255 255 255 / 78%);
+      border-radius: 999px;
+      background: rgb(20 31 39 / 38%);
+      color: #fff;
+      font: inherit;
+      font-weight: 650;
+      text-decoration: none;
+      backdrop-filter: blur(6px);
+      transition: background-color 140ms ease, transform 140ms ease;
+    }
+    .welcome__button:hover { background: rgb(20 31 39 / 65%); transform: translateY(-1px); }
+    .welcome__button:focus-visible { outline: 3px solid #fff; outline-offset: 4px; }
+    @media (max-width: 600px) {
+      .welcome {
+        padding: max(3.75rem, 9svh) 1.5rem 2rem;
+        background-image:
+          linear-gradient(180deg, rgb(13 23 30 / 42%) 0%, rgb(13 23 30 / 18%) 44%, rgb(13 23 30 / 15%) 100%),
+          url("./assets/images/vaskor-cover.webp");
+        background-position: 38% center;
+      }
+      .welcome__content { max-width: 28rem; }
+      h1 { font-size: clamp(3.75rem, 15vw, 5.2rem); }
+      .welcome__intro { max-width: 22rem; }
+      .welcome__button { width: 100%; max-width: 22rem; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .welcome__button { transition: none; }
+      .welcome__button:hover { transform: none; }
     }
   </style>
 </head>
 <body>
-  <main>
-    <h1>VASKOR technische demonstratie</h1>
-    <p class="notice">Dit is een demonstratie met uitsluitend synthetische testgegevens, geen inhoudelijke kennisbron. Invoer wordt niet opgeslagen of verzonden.</p>
-    <p id="status" role="status">Testset laden…</p>
-    <form id="search-form">
-      <label for="query">Wat wil je weten?</label>
-      <input id="query" name="query" autocomplete="off" placeholder="bijv. watervoorziening" required disabled>
-      <button type="submit" disabled>Zoek in testset</button>
-    </form>
-    <div id="results" aria-live="polite"></div>
+  <main class="welcome" aria-labelledby="welcome-title">
+    <div class="welcome__content">
+      <h1 id="welcome-title">VASKOR</h1>
+      <p class="welcome__intro">Ontdek kennis in samenhang.</p>
+      <a class="welcome__button" href="./demo.html">Ontdek VASKOR</a>
+    </div>
   </main>
-  <script type="module" src="./presentation/app.mjs"></script>
 </body>
 </html>
